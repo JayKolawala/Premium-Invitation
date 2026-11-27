@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --premium-primary: #702c3b;
+  --premium-secondary: #c98d98;
+  --premium-bg: #fbf3ef;
+  --premium-surface: #fffdfc;
+  --premium-surface-alt: #f5e9e3;
+  --premium-text: #38252a;
+  --premium-text-muted: #6e5259;
+  --premium-accent: #c5a06a;
+  --premium-on-primary: #fffaf8;
+  --premium-on-secondary: #2d181e;
+  --premium-on-accent: #241914;
+  --premium-border: rgba(112, 44, 59, 0.14);
+  --premium-border-strong: rgba(197, 160, 106, 0.42);
+  --premium-tint-primary: rgba(112, 44, 59, 0.08);
+  --premium-tint-secondary: rgba(201, 141, 152, 0.16);
+  --premium-tint-accent: rgba(197, 160, 106, 0.18);
+  --premium-shadow: rgba(56, 37, 42, 0.14);
+  --premium-scrim: rgba(42, 18, 25, 0.56);
+}
+
+@layer base {
+  html {
+    background-color: var(--premium-bg);
+    color: var(--premium-text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--premium-bg);
+    color: var(--premium-text);
+  }
+
+  ::selection {
+    background-color: var(--premium-tint-secondary);
+    color: var(--premium-text);
+  }
+}
+
+/* Subtle fine-art paper texture overlay */
+.paper-grain {
+  background-image: radial-gradient(var(--premium-border) 0.75px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.editorial-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--premium-border-strong) 25%,
+    var(--premium-accent) 50%,
+    var(--premium-border-strong) 75%,
+    transparent 100%
+  );
+}
+
+.arch-mask {
+  border-radius: 9999px 9999px 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
